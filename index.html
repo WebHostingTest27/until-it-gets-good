@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Long Until It Gets Good? | Until It Gets Good</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="index">
+<a href="#main">Skip to main content</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html" aria-current="page">Home</a></li>
+<li><a href="games.html">All Games</a></li>
+<li><a href="submit.html">Submit a Time</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<header>
+<h1>How Long Until It Gets Good?</h1>
+<p>Find the hour when a game finally clicks.</p>
+</header>
+<main id="main" tabindex="-1">
+<img src="assets/images/hourglass.svg" alt="" width="72" height="72">
+<search><label>Search games <input type="search"></label><p><output>9 games shown</output></p></search>
+<section aria-label="Games">
+<article data-name="the witcher 3: wild hunt">
+<h2><a href="witcher-3.html">The Witcher 3: Wild Hunt</a></h2>
+<p>Gets good after about <strong>5 hours</strong></p>
+</article>
+<article data-name="persona 5 royal">
+<h2><a href="persona-5-royal.html">Persona 5 Royal</a></h2>
+<p>Gets good after about <strong>10 hours</strong></p>
+</article>
+<article data-name="red dead redemption 2">
+<h2><a href="red-dead-redemption-2.html">Red Dead Redemption 2</a></h2>
+<p>Gets good after about <strong>4 hours</strong></p>
+</article>
+<article data-name="final fantasy xiv">
+<h2><a href="final-fantasy-xiv.html">Final Fantasy XIV</a></h2>
+<p>Gets good after about <strong>80 hours</strong></p>
+</article>
+<article data-name="yakuza: like a dragon">
+<h2><a href="yakuza-like-a-dragon.html">Yakuza: Like a Dragon</a></h2>
+<p>Gets good after about <strong>12 hours</strong></p>
+</article>
+<article data-name="xenoblade chronicles 2">
+<h2><a href="xenoblade-chronicles-2.html">Xenoblade Chronicles 2</a></h2>
+<p>Gets good after about <strong>15 hours</strong></p>
+</article>
+<article data-name="kingdom hearts ii">
+<h2><a href="kingdom-hearts-2.html">Kingdom Hearts II</a></h2>
+<p>Gets good after about <strong>3 hours</strong></p>
+</article>
+<article data-name="dragon age: inquisition">
+<h2><a href="dragon-age-inquisition.html">Dragon Age: Inquisition</a></h2>
+<p>Gets good after about <strong>10 hours</strong></p>
+</article>
+<article data-name="nier: automata">
+<h2><a href="nier-automata.html">NieR: Automata</a></h2>
+<p>Gets good after about <strong>15 hours</strong></p>
+</article>
+</section>
+</main>
+<footer>
+<p>Times are rough sample estimates, not player data.</p>
+<p><a href="accessibility.html">Accessibility statement</a></p>
+</footer>
+<script>
+const q=document.querySelector('search input');
+q.addEventListener('input',()=>{
+  let n=0;
+  for(const el of document.querySelectorAll('[data-name]')){
+    el.hidden=!el.dataset.name.includes(q.value.trim().toLowerCase());
+    if(!el.hidden)n++;
+  }
+  document.querySelector('search output').textContent=`${n} ${n===1?'game':'games'} shown`;
+});
+</script>
+</body>
+</html>

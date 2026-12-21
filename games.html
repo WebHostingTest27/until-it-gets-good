@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Games | Until It Gets Good</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="games">
+<a href="#main">Skip to main content</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="games.html" aria-current="page">All Games</a></li>
+<li><a href="submit.html">Submit a Time</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<header>
+<h1>All Games</h1>
+<p>Compare the wait, then pick your next game.</p>
+</header>
+<main id="main" tabindex="-1">
+<search><label>Search games <input type="search"></label><p><output>9 games shown</output></p></search>
+<section tabindex="0" aria-label="Game times">
+<table>
+<caption>Select a column heading to sort.</caption>
+<thead><tr><th scope="col"><button type="button">Game</button></th><th scope="col"><button type="button">Hours until good</button></th><th scope="col"><button type="button">Story hours</button></th><th scope="col"><button type="button">Wait (% of story)</button></th></tr></thead>
+<tbody>
+<tr data-name="the witcher 3: wild hunt"><th scope="row"><a href="witcher-3.html">The Witcher 3: Wild Hunt</a></th><td>5</td><td>51</td><td>10%</td></tr>
+<tr data-name="persona 5 royal"><th scope="row"><a href="persona-5-royal.html">Persona 5 Royal</a></th><td>10</td><td>101</td><td>10%</td></tr>
+<tr data-name="red dead redemption 2"><th scope="row"><a href="red-dead-redemption-2.html">Red Dead Redemption 2</a></th><td>4</td><td>50</td><td>8%</td></tr>
+<tr data-name="final fantasy xiv"><th scope="row"><a href="final-fantasy-xiv.html">Final Fantasy XIV</a></th><td>80</td><td>300</td><td>27%</td></tr>
+<tr data-name="yakuza: like a dragon"><th scope="row"><a href="yakuza-like-a-dragon.html">Yakuza: Like a Dragon</a></th><td>12</td><td>46</td><td>26%</td></tr>
+<tr data-name="xenoblade chronicles 2"><th scope="row"><a href="xenoblade-chronicles-2.html">Xenoblade Chronicles 2</a></th><td>15</td><td>63</td><td>24%</td></tr>
+<tr data-name="kingdom hearts ii"><th scope="row"><a href="kingdom-hearts-2.html">Kingdom Hearts II</a></th><td>3</td><td>31</td><td>10%</td></tr>
+<tr data-name="dragon age: inquisition"><th scope="row"><a href="dragon-age-inquisition.html">Dragon Age: Inquisition</a></th><td>10</td><td>46</td><td>22%</td></tr>
+<tr data-name="nier: automata"><th scope="row"><a href="nier-automata.html">NieR: Automata</a></th><td>15</td><td>21</td><td>71%</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<footer>
+<p>Times are rough sample estimates, not player data.</p>
+<p><a href="accessibility.html">Accessibility statement</a></p>
+</footer>
+<script>
+const q=document.querySelector('search input');
+q.addEventListener('input',()=>{
+  let n=0;
+  for(const el of document.querySelectorAll('[data-name]')){
+    el.hidden=!el.dataset.name.includes(q.value.trim().toLowerCase());
+    if(!el.hidden)n++;
+  }
+  document.querySelector('search output').textContent=`${n} ${n===1?'game':'games'} shown`;
+});
+for(const b of document.querySelectorAll('th button'))b.addEventListener('click',()=>{
+  const th=b.parentElement,body=document.querySelector('tbody'),up=th.getAttribute('aria-sort')!=='ascending';
+  [...body.rows].sort((x,y)=>(up?1:-1)*x.cells[th.cellIndex].textContent.localeCompare(y.cells[th.cellIndex].textContent,undefined,{numeric:true})).forEach(r=>body.append(r));
+  for(const c of th.parentElement.cells)c.removeAttribute('aria-sort');
+  th.setAttribute('aria-sort',up?'ascending':'descending');
+});
+</script>
+</body>
+</html>

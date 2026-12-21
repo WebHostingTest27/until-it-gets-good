@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a Time | Until It Gets Good</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="submit">
+<a href="#main">Skip to main content</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="games.html">All Games</a></li>
+<li><a href="submit.html" aria-current="page">Submit a Time</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<header>
+<h1>Submit a Time</h1>
+<p>When did it click for you?</p>
+</header>
+<main id="main" tabindex="-1">
+<img src="assets/images/hourglass.svg" alt="" width="72" height="72">
+<form>
+<label>Game title <input name="game" required></label>
+<label>Hours until it got good <input name="hours" type="number" min="0" step="0.5" required></label>
+<label>What changed? (optional) <textarea name="why" rows="4"></textarea></label>
+<button>Submit time</button>
+<p><output></output></p>
+</form>
+</main>
+<footer>
+<p>Times are rough sample estimates, not player data.</p>
+<p><a href="accessibility.html">Accessibility statement</a></p>
+</footer>
+<script>
+const f=document.querySelector('form');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  f.reset();
+  f.querySelector('output').textContent='Thank you. This is a preview form, so nothing has been sent yet.';
+});
+</script>
+</body>
+</html>

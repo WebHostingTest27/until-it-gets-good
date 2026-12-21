@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Until It Gets Good</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="contact">
+<a href="#main">Skip to main content</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="games.html">All Games</a></li>
+<li><a href="submit.html">Submit a Time</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="contact.html" aria-current="page">Contact</a></li>
+</ul>
+</nav>
+<header>
+<h1>Contact</h1>
+<p>Questions, corrections and access problems are welcome.</p>
+</header>
+<main id="main" tabindex="-1">
+<img src="assets/images/hourglass.svg" alt="" width="72" height="72">
+<form>
+<label>Your name <input name="name" autocomplete="name" required></label>
+<label>Email address <input name="email" type="email" autocomplete="email" required></label>
+<label>Message <textarea name="message" rows="5" required></textarea></label>
+<button>Send message</button>
+<p><output></output></p>
+</form>
+</main>
+<footer>
+<p>Times are rough sample estimates, not player data.</p>
+<p><a href="accessibility.html">Accessibility statement</a></p>
+</footer>
+<script>
+const f=document.querySelector('form');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  f.reset();
+  f.querySelector('output').textContent='Thank you. This is a preview form, so nothing has been sent yet.';
+});
+</script>
+</body>
+</html>

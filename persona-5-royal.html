@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persona 5 Royal | Until It Gets Good</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="persona-5-royal">
+<a href="#main">Skip to main content</a>
+<nav aria-label="Main">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="games.html">All Games</a></li>
+<li><a href="submit.html">Submit a Time</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+<header>
+<h1>Persona 5 Royal</h1>
+<p>Gets good after about 10 hours.</p>
+</header>
+<main id="main" tabindex="-1">
+<h2>When it clicks</h2>
+<p>The long introduction loosens and you can plan your own days.</p>
+<p>The opening is heavy on story and light on freedom.</p>
+<figure>
+<img src="assets/images/dial-persona-5-royal.svg" alt="Ring chart comparing the wait with the whole story" width="200" height="200">
+<figcaption>The orange slice is the wait: about 10% of a 101-hour story.</figcaption>
+</figure>
+<h2>Am I there yet?</h2>
+<form data-good="10">
+<label>Hours you have played <input name="played" type="number" min="0" step="0.5" required></label>
+<button>Check my progress</button>
+<p><output></output></p>
+</form>
+<p><a href="games.html">Back to all games</a></p>
+</main>
+<footer>
+<p>Times are rough sample estimates, not player data.</p>
+<p><a href="accessibility.html">Accessibility statement</a></p>
+</footer>
+<script>
+const f=document.querySelector('form');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const left=f.dataset.good-f.elements.played.value;
+  f.querySelector('output').textContent=left>0?`${left} more ${left===1?'hour':'hours'} to go.`:'You’re past the turning point. If it still hasn’t clicked, it’s fine to stop.';
+});
+</script>
+</body>
+</html>
